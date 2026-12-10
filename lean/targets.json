@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042559-F521-BastienKhormaliLinkIrregularTournaments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following statement. For every integer $n\\ge 2$, a link-irregular tournament on $n$ vertices exists if and only if $n\\ge 6$.",
+          "title": "Bastien–Khormali conjecture on link-irregular tournaments (Conjecture 6)",
+          "value": "The conjecture determines the exact nonvacuous orders at which a tournament can distinguish all its vertices by the isomorphism types of their vertex-deleted directed tournaments."
+        },
+        "zh": {
+          "statement": "证明或否证以下命题：对每个整数 $n\\ge 2$，存在一个有 $n$ 个顶点的邻域不规则竞赛图，当且仅当 $n\\ge 6$。",
+          "title": "Bastien–Khormali 邻域不规则竞赛图猜想（猜想 6）",
+          "value": "该猜想确定了竞赛图可以通过删去各顶点所得有向竞赛图的同构类型区分全部顶点的精确非平凡阶数范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexander Bastien",
+          "Omid Khormali"
+        ],
+        "locator": "§2, Conjecture 6, printed p. 5 (PDF p. 5). Directed links are defined in §1, p. 2. The small-order argument in Theorem 4 and Observation 7 starts at n = 2 (pp. 3–5).",
+        "path": "README.md",
+        "prior_credit": "Bastien and Khormali formulate Conjecture 6, prove the nonexistence at orders 2–5 and give examples at orders 6–8 in Observation 7 (pp. 5–6), and report computational verification through order 100 in Observation 8 (p. 7). The cited TrureTuring theorem result supplies the two directions for every natural order n ≥ 2.",
+        "revision": "b1ea099bde6fb4f3c0a4fd619ef44a3f329c1a12",
+        "sha256": "1f223eb36a309c11ad5e17e68beeb1e8fcb4fad7fb7b4c77f62f61d22cafe136"
+      },
+      "state": "preparing",
+      "target_digest": "883d7c81a9e4aa978362d394cd98ea189e59a06307f0d6a4f873b99a81344d42"
+    }
+  }
 }
