@@ -24,6 +24,30 @@
           "value": "该猜想确定了竞赛图可以通过删去各顶点所得有向竞赛图的同构类型区分全部顶点的精确非平凡阶数范围。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders zero and one satisfy the pairwise definition vacuously and are excluded explicitly. Orders two, three, four, and five must admit no witness. The order six is the first admitted witness order, and the equivalence also covers every larger natural order.",
+        "correspondence": {
+          "conclusion": "The target is a biconditional between the existence of such a relation and 6 ≤ n, covering both the absence of examples below six in the admitted domain and their existence at every order from six onward.",
+          "correspondence": "Each finite tournament can be transported to Fin n by a bijection, which preserves the tournament property and the induced directed links up to relation isomorphism. The frozen manuscript and both decoded language versions express this same existence problem.",
+          "definitions": "The loopless exclusive orientation is IsTournament. The directed link is the induced Subrel on the union of both neighbor sets. LinkIrregular excludes every relation isomorphism between the links of distinct vertices.",
+          "hypotheses": "For each natural order n ≥ 2 the candidate relation has carrier Fin n and must satisfy both tournament and link-irregular predicates. No extra structural restrictions are imposed.",
+          "reviewer": "site-review-fPPGtaEaVTaViUWjDlKol8wMYBVZp45vhrrS6Zx9ZCs",
+          "scope": "The nonvacuous interpretation explicitly excludes the orders zero and one. The labeled-tournament edge-label flip question in Remark 1 on pp. 7–8 is a separate sufficient approach and lies outside the target. The fixed upstream theorem establishes Conjecture 6 on the registered domain.",
+          "source_statement": "Conjecture 6 on p. 5 of arXiv:2512.20494v1 asserts existence of a link-irregular tournament on n vertices exactly when n ≥ 6. The frozen manuscript explicitly states n ≥ 2, the scope implicit in the authors’ small-order argument."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own tournament, directed-link, and link-irregular predicates. The recorded upstream result matches these definitions after unfolding and supplies the full theorem. Proof elaboration and acceptance remain assigned to the server and repository CI.",
+        "domains": "The order variable has type Nat with lower bound two, and the vertices have type Fin n. Arc relations are arbitrary functions Fin n → Fin n → Prop. Relation isomorphisms on the induced carriers quantify over all bijections preserving and reflecting arcs.",
+        "evidence": {
+          "audit_sha256": "0015503165902b5b1073b7b031eced9f1776bd65c7a603055ef75e9c0943b027",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65aebff14a471d097fe20ffeb3c90be9e1ac154dfecc94a4e497a24d3801300e"
+        },
+        "nonvacuity": "The order condition admits both arbitrarily large orders and four small orders below six. Every included Fin n has distinct vertices, and their links must actually be compared. The source establishes the small-order exclusion and provides examples through eight.",
+        "preparer": "site-publication-b1ea099bde6fb4f3c0a4fd619ef44a3f329c1a12",
+        "reviewer": "site-review-fPPGtaEaVTaViUWjDlKol8wMYBVZp45vhrrS6Zx9ZCs",
+        "source_sha256": "1f223eb36a309c11ad5e17e68beeb1e8fcb4fad7fb7b4c77f62f61d22cafe136",
+        "target_digest": "883d7c81a9e4aa978362d394cd98ea189e59a06307f0d6a4f873b99a81344d42"
+      },
       "source": {
         "authors": [
           "Alexander Bastien",
@@ -35,7 +59,7 @@
         "revision": "b1ea099bde6fb4f3c0a4fd619ef44a3f329c1a12",
         "sha256": "1f223eb36a309c11ad5e17e68beeb1e8fcb4fad7fb7b4c77f62f61d22cafe136"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "883d7c81a9e4aa978362d394cd98ea189e59a06307f0d6a4f873b99a81344d42"
     }
   }

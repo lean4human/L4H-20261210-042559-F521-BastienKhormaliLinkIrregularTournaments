@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A tournament $T=(V,A)$ is a finite directed graph with no loops, having exactly one of the arcs $(u,v)$ and $(v,u)$ for each pair of distinct vertices $u,v\\in V$.",
+      "id": "tournament",
+      "lean_fragment": "def BastienKhormaliTournament.IsTournament {V : Type*} (R : V → V → Prop) : Prop :=\n  (∀ v, ¬ R v v) ∧ ∀ u v, u ≠ v → Xor (R u v) (R v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$N^+(v)=\\{w\\in V:(v,w)\\in A\\}$ and $N^-(v)=\\{w\\in V:(w,v)\\in A\\}$. The directed link of $v$ is the induced digraph $L_T(v)=T[N^+(v)\\cup N^-(v)]$.",
+      "id": "directed-link",
+      "lean_fragment": "def BastienKhormaliTournament.DirectedLink {V : Type*} (R : V → V → Prop) (v : V) :=\n  Subrel R (fun w ↦ R v w ∨ R w v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tournament is link-irregular if $L_T(u)\\not\\cong L_T(v)$ as digraphs for all distinct $u,v\\in V$, where a directed graph isomorphism is a bijection preserving and reflecting arcs.",
+      "id": "pairwise-nonisomorphism",
+      "lean_fragment": "def BastienKhormaliTournament.LinkIrregular {V : Type*} (R : V → V → Prop) : Prop :=\n  ∀ u v, u ≠ v → IsEmpty (BastienKhormaliTournament.DirectedLink R u ≃r BastienKhormaliTournament.DirectedLink R v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a tournament, $L_T(v)=T[V\\setminus\\{v\\}]$.",
+      "id": "deletion-interpretation",
+      "lean_fragment": "Subrel R (fun w ↦ R v w ∨ R w v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The restriction $n\\ge 2$ specifies the nonvacuous range implicit in the paper’s small-order argument. With the pairwise definition, the empty and singleton tournaments satisfy link-irregularity vacuously.",
+      "id": "order-domain",
+      "lean_fragment": "∀ n : Nat, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the following statement. For every integer $n\\ge 2$, a link-irregular tournament on $n$ vertices exists if and only if $n\\ge 6$.",
+      "id": "conjecture-six",
+      "lean_fragment": "∀ n : Nat, 2 ≤ n →\n    ((∃ R : Fin n → Fin n → Prop, BastienKhormaliTournament.IsTournament R ∧ BastienKhormaliTournament.LinkIrregular R) ↔ 6 ≤ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1ea099bde6fb4f3c0a4fd619ef44a3f329c1a12",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses a tournament as a loopless complete orientation on Fin n and its directed links as induced relations on the union of both neighbor sets. It asks for both directions of the existence equivalence for every n ≥ 2. The registered upstream theorem has the same statement after unfolding the three renamed definitions.",
+      "credit": "Alexander Bastien and Omid Khormali formulated Conjecture 6 in On Link-irregular Digraphs, arXiv:2512.20494v1 (2025), p. 5. They proved the small-order assertion through eight and reported computational verification through one hundred. The fixed TrureTuring declaration result supplies the full equivalence on the stated nonvacuous domain.",
+      "motivation": "Link-irregularity distinguishes every pair of vertices by the isomorphism types of the directed subgraphs induced on their neighbors. In a tournament these subgraphs are the vertex-deleted tournaments. The conjecture asks for their exact existence threshold among orders at least two.",
+      "statement": "Prove or disprove the following statement. For every integer $n\\ge 2$, a link-irregular tournament on $n$ vertices exists if and only if $n\\ge 6$.",
+      "title": "Bastien–Khormali conjecture on link-irregular tournaments (Conjecture 6)"
+    },
+    "zh": {
+      "contribution": "形式化命题以 Fin n 上无自环且每对不同顶点恰一方向有弧的关系表示竞赛图，用出入邻居并集上的诱导关系表示有向邻域，并排除任意不同顶点间的邻域关系同构。目标要求所有 n≥2 的存在性双向等价，固定上游声明的三项定义展开后完全一致。",
+      "credit": "Alexander Bastien 与 Omid Khormali 在 2025 年论文 On Link-irregular Digraphs（arXiv:2512.20494v1）第 5 页提出猜想 6。观察 7 处理至八阶，观察 8 报告计算验证至一百阶。已固定的 TrureTuring 声明 result 给出了非平凡阶数范围内的完整等价命题。",
+      "motivation": "邻域不规则性要求各个顶点的有向邻域诱导子图两两不同构。竞赛图的这一诱导子图就是删去相应顶点得到的竞赛图。因此猜想要求确定至少二阶竞赛图实现邻域不规则性的精确存在阈值。",
+      "statement": "证明或否证以下命题：对每个整数 $n\\ge 2$，存在一个有 $n$ 个顶点的邻域不规则竞赛图，当且仅当 $n\\ge 6$。",
+      "title": "Bastien–Khormali 邻域不规则竞赛图猜想（猜想 6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042559-F521-BastienKhormaliLinkIrregularTournaments",
+  "review_scope": {
+    "boundary_cases": "Orders zero and one satisfy the pairwise definition vacuously and are excluded explicitly. Orders two, three, four, and five must admit no witness. The order six is the first admitted witness order, and the equivalence also covers every larger natural order.",
+    "correspondence": {
+      "conclusion": "The target is a biconditional between the existence of such a relation and 6 ≤ n, covering both the absence of examples below six in the admitted domain and their existence at every order from six onward.",
+      "correspondence": "Each finite tournament can be transported to Fin n by a bijection, which preserves the tournament property and the induced directed links up to relation isomorphism. The frozen manuscript and both decoded language versions express this same existence problem.",
+      "definitions": "The loopless exclusive orientation is IsTournament. The directed link is the induced Subrel on the union of both neighbor sets. LinkIrregular excludes every relation isomorphism between the links of distinct vertices.",
+      "hypotheses": "For each natural order n ≥ 2 the candidate relation has carrier Fin n and must satisfy both tournament and link-irregular predicates. No extra structural restrictions are imposed.",
+      "reviewer": "site-review-fPPGtaEaVTaViUWjDlKol8wMYBVZp45vhrrS6Zx9ZCs",
+      "scope": "The nonvacuous interpretation explicitly excludes the orders zero and one. The labeled-tournament edge-label flip question in Remark 1 on pp. 7–8 is a separate sufficient approach and lies outside the target. The fixed upstream theorem establishes Conjecture 6 on the registered domain.",
+      "source_statement": "Conjecture 6 on p. 5 of arXiv:2512.20494v1 asserts existence of a link-irregular tournament on n vertices exactly when n ≥ 6. The frozen manuscript explicitly states n ≥ 2, the scope implicit in the authors’ small-order argument."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own tournament, directed-link, and link-irregular predicates. The recorded upstream result matches these definitions after unfolding and supplies the full theorem. Proof elaboration and acceptance remain assigned to the server and repository CI.",
+    "domains": "The order variable has type Nat with lower bound two, and the vertices have type Fin n. Arc relations are arbitrary functions Fin n → Fin n → Prop. Relation isomorphisms on the induced carriers quantify over all bijections preserving and reflecting arcs.",
+    "nonvacuity": "The order condition admits both arbitrarily large orders and four small orders below six. Every included Fin n has distinct vertices, and their links must actually be compared. The source establishes the small-order exclusion and provides examples through eight.",
+    "preparer": "site-publication-b1ea099bde6fb4f3c0a4fd619ef44a3f329c1a12",
+    "reviewer": "site-review-fPPGtaEaVTaViUWjDlKol8wMYBVZp45vhrrS6Zx9ZCs",
+    "source_sha256": "1f223eb36a309c11ad5e17e68beeb1e8fcb4fad7fb7b4c77f62f61d22cafe136",
+    "target_digest": "883d7c81a9e4aa978362d394cd98ea189e59a06307f0d6a4f873b99a81344d42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexander Bastien",
+      "Omid Khormali"
+    ],
+    "locator": "§2, Conjecture 6, printed p. 5 (PDF p. 5). Directed links are defined in §1, p. 2. The small-order argument in Theorem 4 and Observation 7 starts at n = 2 (pp. 3–5).",
+    "path": "README.md",
+    "prior_credit": "Bastien and Khormali formulate Conjecture 6, prove the nonexistence at orders 2–5 and give examples at orders 6–8 in Observation 7 (pp. 5–6), and report computational verification through order 100 in Observation 8 (p. 7). The cited TrureTuring theorem result supplies the two directions for every natural order n ≥ 2.",
+    "revision": "b1ea099bde6fb4f3c0a4fd619ef44a3f329c1a12",
+    "sha256": "1f223eb36a309c11ad5e17e68beeb1e8fcb4fad7fb7b4c77f62f61d22cafe136"
+  },
+  "source_digest": "1f223eb36a309c11ad5e17e68beeb1e8fcb4fad7fb7b4c77f62f61d22cafe136",
+  "sources": {
+    "README.md": {
+      "sha256": "1f223eb36a309c11ad5e17e68beeb1e8fcb4fad7fb7b4c77f62f61d22cafe136"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef BastienKhormaliTournament.IsTournament {V : Type*} (R : V → V → Prop) : Prop :=\n  (∀ v, ¬ R v v) ∧ ∀ u v, u ≠ v → Xor (R u v) (R v u)\n\ndef BastienKhormaliTournament.DirectedLink {V : Type*} (R : V → V → Prop) (v : V) :=\n  Subrel R (fun w ↦ R v w ∨ R w v)\n\ndef BastienKhormaliTournament.LinkIrregular {V : Type*} (R : V → V → Prop) : Prop :=\n  ∀ u v, u ≠ v → IsEmpty (BastienKhormaliTournament.DirectedLink R u ≃r BastienKhormaliTournament.DirectedLink R v)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 2 ≤ n →\n    ((∃ R : Fin n → Fin n → Prop, BastienKhormaliTournament.IsTournament R ∧ BastienKhormaliTournament.LinkIrregular R) ↔ 6 ≤ n)\n",
+    "state": "preparing",
+    "target_digest": "883d7c81a9e4aa978362d394cd98ea189e59a06307f0d6a4f873b99a81344d42"
+  },
+  "target_id": "proposition"
+}

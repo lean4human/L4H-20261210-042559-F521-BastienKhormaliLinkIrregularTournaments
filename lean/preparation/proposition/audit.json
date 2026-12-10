@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The no-loop rule applies even to a singleton carrier. The two-vertex carrier has one arc between its distinct vertices, but its links coincide.",
+      "clause": "tournament",
+      "conclusion": "IsTournament enforces the standard orientation of the complete simple graph, so all witnesses in the existence claim are tournaments.",
+      "definitions": "The tournament is represented by a binary proposition-valued arc relation R. Xor requires exactly one of the two directions to hold.",
+      "dependencies": "The definition uses the Mathlib environment with elementary predicates and Xor. It is applied to the finite vertex type in wishpool_target_prop.",
+      "hypotheses": "The relation has no loops and has an arc in precisely one direction for each distinct pair. The finite carrier is supplied by Fin n in the final target.",
+      "nonvacuity": "There are tournaments satisfying the relational condition for every finite order, for example using the strict linear order on Fin n as the relation.",
+      "quantifiers": "Irreflexivity ranges over every vertex v, and the exclusive orientation condition ranges over every ordered pair of distinct vertices u and v.",
+      "scope_and_credit": "Conjecture 6 on p. 5 concerns tournaments. The frozen manuscript explicitly spells out this standard graph-theoretic definition, consistent with the paper’s orientations of complete graphs in Observation 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a two-vertex tournament the link contains one vertex and has no arcs. For an empty or singleton neighbor union the induced relation is still well-defined.",
+      "clause": "directed-link",
+      "conclusion": "The output is the induced directed relation on the neighbor union, keeping the direction of every arc between vertices in that union.",
+      "definitions": "The disjunction R v w ∨ R w v exactly expresses the union of the out-neighbor and in-neighbor sets. Subrel restricts the original directed relation to that carrier.",
+      "dependencies": "Subrel in Mathlib models the induced relation on a subtype. It uses the same R on both endpoints and the predicate selecting the neighbor union.",
+      "hypotheses": "The ambient relation is arbitrary in the auxiliary definition. For the target it is a tournament relation, which assures that the carrier omits v and contains each other vertex.",
+      "nonvacuity": "Every vertex of a tournament of size at least two has exactly n−1 neighbors in the union, so every link being compared has a nonempty carrier.",
+      "quantifiers": "For each fixed vertex v, the carrier of its link consists of all vertices w satisfying either one of the two arc conditions.",
+      "scope_and_credit": "Section 1, p. 2 defines the directed link using the union of out-neighbors and in-neighbors. The positive and negative superscripts in the manuscript agree with the corresponding direction of R.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex is never required to have a link nonisomorphic to itself. At n = 2 the two singleton links are isomorphic and the predicate fails.",
+      "clause": "pairwise-nonisomorphism",
+      "conclusion": "LinkIrregular is the assertion that every two distinct vertices have nonisomorphic directed links, exactly the source property.",
+      "definitions": "The relation isomorphism type ≃r consists of bijections preserving and reflecting the directed relation. IsEmpty says that no such isomorphism exists.",
+      "dependencies": "The condition uses Mathlib relation isomorphisms on the full induced link carriers. All bijections satisfying the arc equivalence are included.",
+      "hypotheses": "The exclusion of isomorphisms is required for distinct vertices only. The directed links are the Subrel objects defined from the same ambient relation R.",
+      "nonvacuity": "For every n ≥ 2 there exist distinct vertices in Fin n, so this universal property genuinely requires comparisons across vertices.",
+      "quantifiers": "The universal quantification covers every pair of vertices and imposes the nonisomorphism condition exactly when u and v are distinct.",
+      "scope_and_credit": "Section 1, p. 2 explicitly says that every pair of distinct vertices has non-isomorphic directed links. The manuscript clarifies directed graph isomorphism as a bijection preserving and reflecting arcs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 both deletion carriers are singletons. At n = 1 deletion leaves an empty carrier, and at n = 0 there is no vertex to delete.",
+      "clause": "deletion-interpretation",
+      "conclusion": "Under these hypotheses the induced link is the induced tournament obtained by deleting v, with exactly the original arc directions among remaining vertices.",
+      "definitions": "IsTournament forces no arc from v to itself, and Xor forces one incident arc for each w ≠ v. Therefore the Subrel carrier is precisely the complement of v.",
+      "dependencies": "This identity follows directly from the IsTournament and DirectedLink definitions. The target jointly requires both IsTournament and LinkIrregular on the witness R.",
+      "hypotheses": "The deletion interpretation uses both irreflexivity and completeness of the tournament relation. The general auxiliary DirectedLink definition remains valid for any relation.",
+      "nonvacuity": "For every admitted order n ≥ 2 the deleted-carrier description keeps n−1 vertices, so it preserves the source’s object of comparison.",
+      "quantifiers": "Fix any vertex v of a tournament and consider every vertex w in its carrier. Membership in the neighbor union is equivalent to w being different from v.",
+      "scope_and_credit": "The source gives the neighbor-union definition on p. 2 and treats the links of tournaments as orientations of smaller complete graphs on p. 5. This manuscript identity is their direct consequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero and one the pairwise condition is vacuously satisfied by a tournament and the inequality 6 ≤ n fails. The unrestricted printed sentence therefore needs the stated domain convention.",
+      "clause": "order-domain",
+      "conclusion": "For every n in this domain, the target requires the exact equivalence between tournament existence with link-irregularity and the bound 6 ≤ n.",
+      "definitions": "Fin n is the canonical carrier with n vertices. The order restriction identifies the nonvacuous finite tournament domain.",
+      "dependencies": "The only numeric domain restriction is 2 ≤ n. The definitions of tournaments and link-irregularity are used directly on Fin n.",
+      "hypotheses": "The antecedent 2 ≤ n explicitly restricts the conjecture as registered. It is grounded in the source’s small-order proof, starting at two vertices in Theorem 4.",
+      "nonvacuity": "The domain includes orders two through five as well as every order from six onward. It has both negative and positive existence obligations.",
+      "quantifiers": "Every natural number n with 2 ≤ n is admitted. Since the displayed manuscript uses integers n ≥ 2, the same set of possible finite orders is covered.",
+      "scope_and_credit": "Conjecture 6 on p. 5 prints no lower bound on n. Theorem 4’s proof on pp. 3–4 and Observation 7 on p. 5 motivate the explicit nonvacuous reading, matching the fixed archive and frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In particular n = 5 is in the exclusion range and n = 6 is in the existence range. Orders zero and one lie outside the explicit nonvacuous domain.",
+      "clause": "conjecture-six",
+      "conclusion": "The biconditional requires nonexistence at orders two through five and existence at every order at least six. A solution is a proof of this full equivalence, and a disproof would negate this same proposition.",
+      "definitions": "The conjuncts on R specify a tournament and its link-irregularity. Every n-vertex tournament can be transported to Fin n along a vertex bijection, preserving both relational predicates.",
+      "dependencies": "The frozen file imports Mathlib and defines all three predicates. The registered TrureTuring result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 has exactly the same definitions and quantified biconditional after expanding the names.",
+      "hypotheses": "The only order hypothesis is n ≥ 2. There are no restrictions on degree sequences, transitivity, strong connectivity, regularity, or the choice of orientation beyond the tournament definition.",
+      "nonvacuity": "The two directions have substantive content, since the range includes both small orders below six and arbitrarily large orders. The existential witness must always satisfy both tournament and link-irregular conditions.",
+      "quantifiers": "For each admitted order n, the existential quantifier ranges over all proposition-valued binary relations on Fin n. The vertex-pair quantifiers lie inside the definitions applied to that witness.",
+      "scope_and_credit": "Bastien and Khormali pose Conjecture 6 on p. 5 of arXiv:2512.20494v1. Observation 7 supplies the result through order eight and Observation 8 records computational verification through order 100. The complete nonvacuous equivalence is the later fixed TrureTuring declaration result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65aebff14a471d097fe20ffeb3c90be9e1ac154dfecc94a4e497a24d3801300e",
+  "repository": "lean4human/L4H-20261210-042559-F521-BastienKhormaliLinkIrregularTournaments",
+  "reviewer_operation": "site-review-fPPGtaEaVTaViUWjDlKol8wMYBVZp45vhrrS6Zx9ZCs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire registered statement and its hypotheses in the frozen README are covered by six anchored clauses. Section 1, p. 2 of arXiv:2512.20494v1 specifies directed links as induced digraphs on the union of the out- and in-neighbors and link-irregularity by pairwise directed nonisomorphism. Section 2, p. 5 gives Conjecture 6 with an if-and-only-if existence threshold of six. The nonvacuous range n ≥ 2 is explicit in the manuscript and its bilingual publication fields and matches the small-order argument beginning with two vertices in Theorem 4 and Observation 7. The vacuous orders zero and one are transparently excluded. Observation 7 covers through eight and Observation 8 records computational verification through one hundred. Remark 1 on pp. 7–8 asks a separate edge-label flip reorientation question. The fixed theorem result covers every registered order without new structural hypotheses. Each manuscript excerpt and Lean fragment has been checked against the frozen bytes, and both languages express the same definitions and biconditional.",
+  "source_digest": "1f223eb36a309c11ad5e17e68beeb1e8fcb4fad7fb7b4c77f62f61d22cafe136",
+  "target_id": "proposition"
+}
